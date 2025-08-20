@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  font-size: 18px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #f9fafb 0%, #e5e7eb 100%);
+  color: #222;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background 0.3s, color 0.3s; /* Fixed: removed asterisks */
+}
+
+.dark body {
+  background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+  color: #f4f4f5;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e5e7eb;
+  border-radius: 8px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #27272a;
+}
+
+a {
+  color: #6366f1;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: #4338ca;
+}
+
+input, textarea, select, button {
+  font-family: inherit;
+  outline: none;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.card {
+  @apply bg-white dark:bg-zinc-900 rounded-2xl shadow-xl p-8 max-w-lg w-full mx-auto;
+  transition: background 0.3s, box-shadow 0.3s; /* Fixed: removed asterisks */
+}
+
+.btn {
+  @apply px-6 py-3 rounded-xl font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition;
+  box-shadow: 0 2px 8px 0 rgba(99,102,241,0.08);
+}
+
+input[type="text"], textarea {
+  @apply w-full px-4 py-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 mb-4;
+  transition: border-color 0.2s, background 0.2s; /* Fixed: removed asterisks */
+}
+
+input[type="text"]:focus, textarea:focus {
+  @apply border-indigo-500 ring-2 ring-indigo-200 dark:ring-indigo-700;
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 16px;
+  }
+  .card {
+    @apply p-4;
+  }
+}
